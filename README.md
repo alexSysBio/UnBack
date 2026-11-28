@@ -335,10 +335,6 @@ the code.
 Version 2 (2026) keeps the method and the interface of version 1 (2024).
 
 **Circular margin around cells.** Cells are excluded by Euclidean distance.
-- `binary_dilation(iterations=n)` gave a diamond that reaches only n/√2 px diagonally (21 px for 30), so the
-  glow of bright cells leaked into the background where cells are dense.
-- On 6 fields of HupA-mCherry cells, the glow left in the surface fell from 6–12 to 3–6 counts (median) and
-  from 16–81 to 9–29 counts (maximum).
 
 **Segmentation masks.** `cell_masks` (e.g. Omnipose labels) excludes whole cells together with the Otsu mask of
 the phase image, which finds only the dark core of each cell (about 65 % of its pixels). Either mask can be
@@ -346,23 +342,14 @@ used alone.
 
 **No more NaN images.** A tile without enough cell-free pixels is left out and filled in by normalised
 Gaussian smoothing.
-- Before, its NaN median spread over the image: one empty 128 px tile made 32 % of a 512 × 512 image NaN.
-- When every tile has pixels, the surface is identical to version 1.
 
 **Flat field normalised by the median.** The flat-field profile is normalised by its median instead of its
 maximum.
-- With the maximum, each image was scaled to its brightest background spot, so corrected intensities
-  differed between images of the same sample.
-- Between the 6 positions of one experiment, the spread was 20 %; it is now 1 %.
 
 **Camera offset.** `camera_offset` removes the camera's dark offset from the flat-field profile, because the
-offset doesn't scale with the excitation light. In a synthetic test this made the corrected cell intensities
-four times more uniform (spread 0.048 → 0.012).
+offset doesn't scale with the excitation light. 
 
 **Noise estimate.** `return_info=True` returns the noise SD, from differences of neighbouring cell-free pixels.
-- This is blind to glow and uneven background: 17–18 counts, against 29–38 for the SD of the background
-  pixels.
-- It also returns diagnostics: empty tiles, cell-free fraction, surface and flat-field range.
 
 **Boolean masks throughout.** Cell-free pixels with value 0 are no longer dropped from the background.
 

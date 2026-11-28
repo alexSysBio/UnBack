@@ -12,7 +12,7 @@ Two versions are included:
 
 | file | version | |
 |---|---|---|
-| `unback2.py` | **2 (recommended)** | same method and interface, with the fixes listed in [What changed in version 2](#what-changed-in-version-2) |
+| `unback2.py` | **2 (recommended)** | same method and interface, with the changes listed in [What changed in version 2](#what-changed-in-version-2) |
 | `uneven_background_correction.py` | 1 | the original implementation, kept unchanged so earlier analyses can be reproduced |
 
 Other files:
